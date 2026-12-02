@@ -133,7 +133,7 @@ Suspects from steps 3 and 4 checked against the **Mail** and **Notice Board**.
 **Local Users and Groups > betti_user > General >** ☑ **Account is disabled > Apply**
 
 > [!check] Solved
-> Flag: `THM{...}`
+> Flag: `THM{b3tt1_d4ngs_l0ck3d_0ut}`
 > *Betti Dangs* → the flag is a pun on her full name.
 
 ---
@@ -180,7 +180,7 @@ Other files in the bin (`old_party_playlist.txt`, `secret_santa_ideas.txt`) are 
 | What Event ID shows a successful login? | 4624 |
 | Who is the Employee of the Month? | Vihari |
 | Who is the new intern? | Buzz |
-| Flag after disabling the imposter's account | `THM{...}` |
+| Flag after disabling the imposter's account | `THM{b3tt1_d4ngs_l0ck3d_0ut}` |
 
 ---
 

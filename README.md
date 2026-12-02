@@ -4,7 +4,7 @@ My writeups for [TryHackMe Advent of Cyber 2026](https://tryhackme.com/adventofc
 
 I am working toward a SOC analyst role, so each writeup focuses on the investigation steps and what they mean for blue team work, not only the answers.
 
-> Flags are masked as `THM{...}`. Do the rooms yourself first.
+> Spoiler warning: writeups include flags. Try the rooms yourself first.
 
 **TryHackMe:** [zhihuihong0715](https://tryhackme.com/p/zhihuihong0715)
 
