@@ -13,6 +13,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Day | Room | Topic | Writeup |
 |:-:|---|---|---|
 | 1 | Who's Home? | User accounts, Windows Event Logs | [Day 01](Day-01%20Who's%20Home.md) |
+| 2 | Password Security | Weak passwords, password attacks, password managers, MFA | [Day 02](Day-02%20Password%20Security.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -33,3 +34,12 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 7 | Unlock |
 | 10 | Remote (RDP) |
 | 11 | Cached credentials |
+
+## Password attacks
+
+| Attack | How | Defence | Learned |
+|---|---|---|:-:|
+| Brute force | Every character combination | Length | Day 2 |
+| Dictionary | Wordlists + rules (word+year, symbol swaps) | Random words, complexity | Day 2 |
+| Targeted wordlist | Guesses built from the victim's social media | Nothing personal in passwords | Day 2 |
+| Credential stuffing | Leaked email + password tried on other sites | Unique passwords (password manager), MFA | Day 2 |
