@@ -14,6 +14,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 |:-:|---|---|---|
 | 1 | Who's Home? | User accounts, Windows Event Logs | [Day 01](Day-01%20Who's%20Home.md) |
 | 2 | Password Security | Weak passwords, password attacks, password managers, MFA | [Day 02](Day-02%20Password%20Security.md) |
+| 3 | Gone Phishing | Phishing links, persuasion levers, lookalike domains, inbox triage | [Day 03](Day-03%20Gone%20Phishing.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -43,3 +44,13 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Dictionary | Wordlists + rules (word+year, symbol swaps) | Random words, complexity | Day 2 |
 | Targeted wordlist | Guesses built from the victim's social media | Nothing personal in passwords | Day 2 |
 | Credential stuffing | Leaked email + password tried on other sites | Unique passwords (password manager), MFA | Day 2 |
+
+## Phishing red flags
+
+| Check | Phishing sign | Learned |
+|---|---|:-:|
+| Sender address | Display name says the company, address is another domain | Day 3 |
+| Lookalike domain | Missing or swapped letter (`warevile.thm`) | Day 3 |
+| Link destination | Button text and real URL don't match | Day 3 |
+| Urgency | "tonight", "before Friday", "act now" | Day 3 |
+| Greeting / detail | "Dear Customer", missing details a real system would include | Day 3 |
