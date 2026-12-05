@@ -15,6 +15,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 1 | Who's Home? | User accounts, Windows Event Logs | [Day 01](Day-01%20Who's%20Home.md) |
 | 2 | Password Security | Weak passwords, password attacks, password managers, MFA | [Day 02](Day-02%20Password%20Security.md) |
 | 3 | Gone Phishing | Phishing links, persuasion levers, lookalike domains, inbox triage | [Day 03](Day-03%20Gone%20Phishing.md) |
+| 4 | Finding the Ghost | Linux CLI, system enumeration, services, hardcoded secrets | [Day 04](Day-04%20Finding%20the%20Ghost.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -54,3 +55,15 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Link destination | Button text and real URL don't match | Day 3 |
 | Urgency | "tonight", "before Friday", "act now" | Day 3 |
 | Greeting / detail | "Dear Customer", missing details a real system would include | Day 3 |
+
+## Linux first look on an unknown box
+
+| Command | Tells you | Learned |
+|---|---|:-:|
+| `whoami` / `hostname` | Which user, which machine | Day 4 |
+| `pwd` / `ls -la` | Where you are, what's here (incl. hidden files) | Day 4 |
+| `uptime -p` | Time since last boot (long = likely unpatched) | Day 4 |
+| `lsb_release -a` | Distribution and version | Day 4 |
+| `free -h` / `df -h` | RAM and disk usage | Day 4 |
+| `systemctl status [service]` | Running services, or one in detail | Day 4 |
+| `cat` / `less` | Read a file (short / scrollable) | Day 4 |
