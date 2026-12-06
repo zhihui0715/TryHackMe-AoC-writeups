@@ -16,6 +16,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 2 | Password Security | Weak passwords, password attacks, password managers, MFA | [Day 02](Day-02%20Password%20Security.md) |
 | 3 | Gone Phishing | Phishing links, persuasion levers, lookalike domains, inbox triage | [Day 03](Day-03%20Gone%20Phishing.md) |
 | 4 | Finding the Ghost | Linux CLI, system enumeration, services, hardcoded secrets | [Day 04](Day-04%20Finding%20the%20Ghost.md) |
+| 5 | Looking Up Wareville | OSINT, robots.txt, file metadata (exiftool), username reuse | [Day 05](Day-05%20Looking%20Up%20Wareville.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -67,3 +68,13 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | `free -h` / `df -h` | RAM and disk usage | Day 4 |
 | `systemctl status [service]` | Running services, or one in detail | Day 4 |
 | `cat` / `less` | Read a file (short / scrollable) | Day 4 |
+
+## OSINT: where attackers look first
+
+| Source | What it leaks | Learned |
+|---|---|:-:|
+| Staff / team page | Names, roles, email format (`firstname.lastname@`) | Day 5 |
+| `/robots.txt` | Paths the owner wants hidden (`Disallow:`) | Day 5 |
+| Unlinked pages | Internal info, still public if you know the URL | Day 5 |
+| Document metadata (`exiftool`) | Author username, software, creation date | Day 5 |
+| Username reuse (Sherlock, WhatsMyName) | Same person's accounts on other sites | Day 5 |
