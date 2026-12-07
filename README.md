@@ -17,6 +17,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 3 | Gone Phishing | Phishing links, persuasion levers, lookalike domains, inbox triage | [Day 03](Day-03%20Gone%20Phishing.md) |
 | 4 | Finding the Ghost | Linux CLI, system enumeration, services, hardcoded secrets | [Day 04](Day-04%20Finding%20the%20Ghost.md) |
 | 5 | Looking Up Wareville | OSINT, robots.txt, file metadata (exiftool), username reuse | [Day 05](Day-05%20Looking%20Up%20Wareville.md) |
+| 6 | The Machine Behind the Message | LLMs, next-token prediction, hallucination, AI-assisted phishing analysis | [Day 06](Day-06%20The%20Machine%20Behind%20the%20Message.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -78,3 +79,14 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Unlinked pages | Internal info, still public if you know the URL | Day 5 |
 | Document metadata (`exiftool`) | Author username, software, creation date | Day 5 |
 | Username reuse (Sherlock, WhatsMyName) | Same person's accounts on other sites | Day 5 |
+
+## Using LLMs in the SOC
+
+| Concept / technique | Meaning | Learned |
+|---|---|:-:|
+| Next-token prediction | Model picks the most probable next token, repeats until done | Day 6 |
+| Transformer | Reads the whole input at once, keeps long text consistent | Day 6 |
+| Hallucination | Fluent, confident output that is wrong | Day 6 |
+| Set the task first | "I will send you an email. Analyse whether it is phishing." then paste | Day 6 |
+| Multi-stage prompting | What is it → what's critical → how is it attacked → how to fix | Day 6 |
+| Verify the output | Follow-up on specific details, confirm against docs | Day 6 |
