@@ -18,6 +18,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 4 | Finding the Ghost | Linux CLI, system enumeration, services, hardcoded secrets | [Day 04](Day-04%20Finding%20the%20Ghost.md) |
 | 5 | Looking Up Wareville | OSINT, robots.txt, file metadata (exiftool), username reuse | [Day 05](Day-05%20Looking%20Up%20Wareville.md) |
 | 6 | The Machine Behind the Message | LLMs, next-token prediction, hallucination, AI-assisted phishing analysis | [Day 06](Day-06%20The%20Machine%20Behind%20the%20Message.md) |
+| 7 | Web Fundamentals | HTML, CSS, JavaScript, DNS, HTTP requests and responses | [Day 07](Day-07%20Web%20Fundamentals.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -90,3 +91,16 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Set the task first | "I will send you an email. Analyse whether it is phishing." then paste | Day 6 |
 | Multi-stage prompting | What is it → what's critical → how is it attacked → how to fix | Day 6 |
 | Verify the output | Follow-up on specific details, confirm against docs | Day 6 |
+
+## Web basics: reading a page and its traffic
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| HTML / CSS / JavaScript | Structure / style / behaviour | Day 7 |
+| `<form action="/submit" method="POST">` | Where typed data is sent | Day 7 |
+| DNS lookup | Domain name → IP address | Day 7 |
+| `GET` / `POST` / `DELETE` | Open a page / send data / delete something | Day 7 |
+| `Host`, `User-Agent`, `Accept` | Domain asked for, browser and OS, accepted formats | Day 7 |
+| `Set-Cookie` (`HttpOnly`) | Server stores a session in the browser, hidden from JavaScript | Day 7 |
+| `200` / `404` | OK / Not Found | Day 7 |
+| HTTPS | Encrypted HTTP. Private, not necessarily honest | Day 7 |
