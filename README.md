@@ -19,6 +19,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 5 | Looking Up Wareville | OSINT, robots.txt, file metadata (exiftool), username reuse | [Day 05](Day-05%20Looking%20Up%20Wareville.md) |
 | 6 | The Machine Behind the Message | LLMs, next-token prediction, hallucination, AI-assisted phishing analysis | [Day 06](Day-06%20The%20Machine%20Behind%20the%20Message.md) |
 | 7 | Web Fundamentals | HTML, CSS, JavaScript, DNS, HTTP requests and responses | [Day 07](Day-07%20Web%20Fundamentals.md) |
+| 8 | Brute-Forcing the Wareville Gazette | Directory brute-forcing, Gobuster, HTTP status codes, exposed .env files | [Day 08](Day-08%20Brute-Forcing%20the%20Wareville%20Gazette.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -104,3 +105,14 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | `Set-Cookie` (`HttpOnly`) | Server stores a session in the browser, hidden from JavaScript | Day 7 |
 | `200` / `404` | OK / Not Found | Day 7 |
 | HTTPS | Encrypted HTTP. Private, not necessarily honest | Day 7 |
+
+## Web enumeration with Gobuster
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| `gobuster dir -u URL -w WORDLIST` | Try every name in the wordlist as a path | Day 8 |
+| `-x env` (or `-x env,bak,txt`) | Also try each name with those extensions, to find files | Day 8 |
+| `/usr/share/wordlists/dirb/common.txt` | Common folder/file names wordlist on the AttackBox | Day 8 |
+| `200` / `301` / `403` | Open / redirect (worth a look) / exists but forbidden | Day 8 |
+| Dictionary vs pure brute-force | Realistic guesses first, every combination only as a last resort | Day 8 |
+| Exposed `.env` file | Config file in the web root leaking usernames and passwords | Day 8 |
