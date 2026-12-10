@@ -20,6 +20,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 6 | The Machine Behind the Message | LLMs, next-token prediction, hallucination, AI-assisted phishing analysis | [Day 06](Day-06%20The%20Machine%20Behind%20the%20Message.md) |
 | 7 | Web Fundamentals | HTML, CSS, JavaScript, DNS, HTTP requests and responses | [Day 07](Day-07%20Web%20Fundamentals.md) |
 | 8 | Brute-Forcing the Wareville Gazette | Directory brute-forcing, Gobuster, HTTP status codes, exposed .env files | [Day 08](Day-08%20Brute-Forcing%20the%20Wareville%20Gazette.md) |
+| 9 | One Number Away | IDOR, URL parameters, enumeration, authentication vs authorisation, Base64 | [Day 09](Day-09%20One%20Number%20Away.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -116,3 +117,16 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | `200` / `301` / `403` | Open / redirect (worth a look) / exists but forbidden | Day 8 |
 | Dictionary vs pure brute-force | Realistic guesses first, every combination only as a last resort | Day 8 |
 | Exposed `.env` file | Config file in the web root leaking usernames and passwords | Day 8 |
+
+## IDOR (broken access control)
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| IDOR | Server returns any record whose ID you ask for, without checking it's yours | Day 9 |
+| `?user_id=54` | URL parameter (name=value) choosing which record to show | Day 9 |
+| Enumeration | Try IDs in turn (54, 53 ... 1); low IDs = oldest, often staff/admin | Day 9 |
+| Authentication vs authorisation | "Who are you?" vs "Are you allowed this specific thing?" | Day 9 |
+| Base64 IDs (`NTQ=`) | Encoding, not a lock. `base64 -d` gives back `54` | Day 9 |
+| Random IDs (UUIDs) | Stop guessing, not access. Leaked ID still works | Day 9 |
+| Real fix | Server checks record owner = logged-in user on every request | Day 9 |
+| SOC signal | One session reading many different `user_id`s, all `200 OK` | Day 9 |
