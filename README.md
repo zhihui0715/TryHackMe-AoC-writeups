@@ -21,6 +21,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 7 | Web Fundamentals | HTML, CSS, JavaScript, DNS, HTTP requests and responses | [Day 07](Day-07%20Web%20Fundamentals.md) |
 | 8 | Brute-Forcing the Wareville Gazette | Directory brute-forcing, Gobuster, HTTP status codes, exposed .env files | [Day 08](Day-08%20Brute-Forcing%20the%20Wareville%20Gazette.md) |
 | 9 | One Number Away | IDOR, URL parameters, enumeration, authentication vs authorisation, Base64 | [Day 09](Day-09%20One%20Number%20Away.md) |
+| 10 | Sneaking Past the Front Door | SQL injection, authentication bypass, SQL comments, parameterised queries | [Day 10](Day-10%20Sneaking%20Past%20the%20Front%20Door.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -130,3 +131,16 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Random IDs (UUIDs) | Stop guessing, not access. Leaked ID still works | Day 9 |
 | Real fix | Server checks record owner = logged-in user on every request | Day 9 |
 | SOC signal | One session reading many different `user_id`s, all `200 OK` | Day 9 |
+
+## SQL injection (login bypass)
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| SQL injection | User input changes the SQL query the app runs | Day 10 |
+| `' OR 1=1 --` | Close the string, add an always-true condition, comment out the rest | Day 10 |
+| `'` | Breaks out of the quoted value. A single `'` is the first test | Day 10 |
+| `1=1` (tautology) | Always true, so `OR 1=1` matches every row | Day 10 |
+| `--` / `#` | SQL comment: ignore the rest of the line (MySQL needs `-- ` with a space) | Day 10 |
+| `user' --` | Log in as a chosen user by commenting out the password check | Day 10 |
+| Parameterised queries (prepared statements) | Input sent as data, never as code. The real fix | Day 10 |
+| SOC signal | `%27`, `OR 1=1`, `UNION SELECT` in WAF/app logs; POST bodies often missing from access logs | Day 10 |
