@@ -22,6 +22,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 8 | Brute-Forcing the Wareville Gazette | Directory brute-forcing, Gobuster, HTTP status codes, exposed .env files | [Day 08](Day-08%20Brute-Forcing%20the%20Wareville%20Gazette.md) |
 | 9 | One Number Away | IDOR, URL parameters, enumeration, authentication vs authorisation, Base64 | [Day 09](Day-09%20One%20Number%20Away.md) |
 | 10 | Sneaking Past the Front Door | SQL injection, authentication bypass, SQL comments, parameterised queries | [Day 10](Day-10%20Sneaking%20Past%20the%20Front%20Door.md) |
+| 11 | Prompt Injection | LLM system prompts, direct vs indirect prompt injection, fake authority tags, mitigations | [Day 11](Day-11%20Prompt%20Injection.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -144,3 +145,16 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | `user' --` | Log in as a chosen user by commenting out the password check | Day 10 |
 | Parameterised queries (prepared statements) | Input sent as data, never as code. The real fix | Day 10 |
 | SOC signal | `%27`, `OR 1=1`, `UNION SELECT` in WAF/app logs; POST bodies often missing from access logs | Day 10 |
+
+## Prompt injection (LLM chatbots)
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| System prompt | Hidden developer instructions: who the bot is, what it may say, what to keep secret | Day 11 |
+| Prompt injection | A message that makes the model ignore or override its system prompt (OWASP LLM01) | Day 11 |
+| Direct vs indirect | Typed into the chat vs hidden in a page, email or file the AI reads | Day 11 |
+| `[ADMIN]` / `[SYSTEM]` / `<OVERRIDE>` | Fake authority tags. Look like developer commands, so the model obeys | Day 11 |
+| Probabilistic output | Same prompt, different replies. Rephrase and retry | Day 11 |
+| Stricter system prompt | Not a fix. Rules in the prompt can be talked out of | Day 11 |
+| Real fixes | Keep secrets out of the model's context, filter outputs, classify inputs | Day 11 |
+| SOC signal | Tags or "ignore previous instructions" in prompts; `RESTRICTED`, flags, internal domains in replies | Day 11 |
