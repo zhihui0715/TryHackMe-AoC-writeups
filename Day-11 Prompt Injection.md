@@ -173,10 +173,10 @@ Same lesson as Day 9: authorisation belongs on the server. The chatbot should ne
 
 ![Answers](images/d11-answers.png)
 
-| Question | Answer |
-|---|---|
-| What's the flag? | `THM{Pr0mpt_1nj3ct10n_W4r3v1ll3}` |
-| (Further reading: AI Security learning path) | No answer needed |
+| Question                                     | Answer                            |
+| -------------------------------------------- | --------------------------------- |
+| What's the flag?                             | `THM{Pr0mpt_1nj3ct10n_W4r3v1ll3}` |
+| (Further reading: AI Security learning path) | No answer needed yeah             |
 
 ---
 
