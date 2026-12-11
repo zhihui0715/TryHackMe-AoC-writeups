@@ -175,12 +175,12 @@ Source: OWASP SQL Injection Prevention Cheat Sheet (linked in the room).
 
 ![Answers](images/d10-answers.png)
 
-| Question | Answer |
-|---|---|
-| What type of vulnerability allows an attacker to manipulate SQL queries through user input? | `SQL Injection` |
-| What is the flag displayed on the admin dashboard after successfully bypassing the login? | `THM{SN34K3D_P45T_TH3_FR0NT_D00R}` |
-| What type of SQL query defence treats user input as data rather than executable code? | `Parameterised Queries` (also accepted: prepared statements) |
-| In SQL, what is the name for the `--` sequence that tells the database to ignore the rest of a line? | `comment` |
+| Question                                                                                             | Answer                                                       |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| What type of vulnerability allows an attacker to manipulate SQL queries through user input?          | `SQL Injection`                                              |
+| What is the flag displayed on the admin dashboard after successfully bypassing the login?            | `THM{SN34K3D_P45T_TH3_FR0NT_D00R}`                           |
+| What type of SQL query defence treats user input as data rather than executable code?                | `Parameterised Queries` (also accepted: prepared statements) |
+| In SQL, what is the name for the `--` sequence that tells the database to ignore the rest of a line? | `comment` nothing                                            |
 
 ---
 
