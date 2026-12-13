@@ -23,6 +23,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 9 | One Number Away | IDOR, URL parameters, enumeration, authentication vs authorisation, Base64 | [Day 09](Day-09%20One%20Number%20Away.md) |
 | 10 | Sneaking Past the Front Door | SQL injection, authentication bypass, SQL comments, parameterised queries | [Day 10](Day-10%20Sneaking%20Past%20the%20Front%20Door.md) |
 | 11 | Prompt Injection | LLM system prompts, direct vs indirect prompt injection, fake authority tags, mitigations | [Day 11](Day-11%20Prompt%20Injection.md) |
+| 12 | Race Conditions | Race conditions, TOCTOU, concurrent requests with Python threads, atomic fixes | [Day 12](Day-12%20Race%20Conditions.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -158,3 +159,15 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Stricter system prompt | Not a fix. Rules in the prompt can be talked out of | Day 11 |
 | Real fixes | Keep secrets out of the model's context, filter outputs, classify inputs | Day 11 |
 | SOC signal | Tags or "ignore previous instructions" in prompts; `RESTRICTED`, flags, internal domains in replies | Day 11 |
+
+## Race conditions
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| Race condition | Concurrent requests pass the same check before the backend updates its state | Day 12 |
+| TOCTOU | Time-of-check to time-of-use: the checked value is stale when you act on it | Day 12 |
+| Targets | State-changing `POST`s meant to happen once: redeem, transfer, claim, issue token | Day 12 |
+| `ThreadPoolExecutor(max_workers=10)` | Python threads to send 10 requests at the same time | Day 12 |
+| Burp "send group in parallel" / Turbo Intruder | Tools built to land requests in the same instant | Day 12 |
+| Fixes | Atomic `UPDATE ... WHERE processed = 0`, row locks, `UNIQUE` constraints, idempotency | Day 12 |
+| SOC signal | Burst of identical `POST`s from one source in one second; duplicate records with the same timestamp | Day 12 |
