@@ -24,6 +24,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 10 | Sneaking Past the Front Door | SQL injection, authentication bypass, SQL comments, parameterised queries | [Day 10](Day-10%20Sneaking%20Past%20the%20Front%20Door.md) |
 | 11 | Prompt Injection | LLM system prompts, direct vs indirect prompt injection, fake authority tags, mitigations | [Day 11](Day-11%20Prompt%20Injection.md) |
 | 12 | Race Conditions | Race conditions, TOCTOU, concurrent requests with Python threads, atomic fixes | [Day 12](Day-12%20Race%20Conditions.md) |
+| 13 | Wareville Watch | SOC, SIEM, host vs network logs, event/log/alert/incident, alert triage, escalation hand-off | [Day 13](Day-13%20Wareville%20Watch.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -171,3 +172,16 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Burp "send group in parallel" / Turbo Intruder | Tools built to land requests in the same instant | Day 12 |
 | Fixes | Atomic `UPDATE ... WHERE processed = 0`, row locks, `UNIQUE` constraints, idempotency | Day 12 |
 | SOC signal | Burst of identical `POST`s from one source in one second; duplicate records with the same timestamp | Day 12 |
+
+## SOC alert triage
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| Event → log → alert → incident | Something happened → stored record → rule flagged it → confirmed problem | Day 13 |
+| SIEM | Collects logs from every device (ingestion), correlates them, runs detection rules, raises alerts | Day 13 |
+| Host vs network source | Logs from the device itself vs from firewalls, proxies, DNS watching traffic | Day 13 |
+| Source / destination / action | Where it started / where it went / what the firewall decided | Day 13 |
+| An alert is a question | Check context (maintenance schedule, approved destinations) before deciding | Day 13 |
+| Heartbeat | Regular "still online" message. Missing one says *that* a device went quiet, not *why* | Day 13 |
+| Close / escalate / declare | Expected with a reason / real lead, not proven / evidence confirms it | Day 13 |
+| Hand-off | Asset + what was observed + next action. Leave out who did it unless proven | Day 13 |
