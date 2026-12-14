@@ -25,6 +25,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 11 | Prompt Injection | LLM system prompts, direct vs indirect prompt injection, fake authority tags, mitigations | [Day 11](Day-11%20Prompt%20Injection.md) |
 | 12 | Race Conditions | Race conditions, TOCTOU, concurrent requests with Python threads, atomic fixes | [Day 12](Day-12%20Race%20Conditions.md) |
 | 13 | Wareville Watch | SOC, SIEM, host vs network logs, event/log/alert/incident, alert triage, escalation hand-off | [Day 13](Day-13%20Wareville%20Watch.md) |
+| 14 | Malware Awareness | Malware types, info stealers, browser-saved passwords, password managers, MFA, safe downloads | [Day 14](Day-14%20Malware%20Awareness.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -185,3 +186,16 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Heartbeat | Regular "still online" message. Missing one says *that* a device went quiet, not *why* | Day 13 |
 | Close / escalate / declare | Expected with a reason / real lead, not proven / evidence confirms it | Day 13 |
 | Hand-off | Asset + what was observed + next action. Leave out who did it unless proven | Day 13 |
+
+## Malware and info stealers
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| Virus / worm / trojan | Spreads via infected files / spreads on its own / disguised as something safe | Day 14 |
+| Ransomware / spyware / adware | Locks files for payment / quietly steals data / floods ads and tracks you | Day 14 |
+| Info stealer | Spyware that lifts saved browser passwords, cookies and wallets | Day 14 |
+| Why browsers leak | Saved passwords are encrypted, but the key is on the same computer | Day 14 |
+| Password manager (`.kdbx` vault) | Key is the master password in your head. Stolen file stays locked | Day 14 |
+| MFA | Second factor stops stolen passwords; stolen session cookies can still bypass it | Day 14 |
+| Main delivery | Cracked "free" software, fake download sites, malicious ads, email attachments | Day 14 |
+| SOC response | Isolate host, reset every saved password, revoke all sessions, watch for new-IP logins | Day 14 |
