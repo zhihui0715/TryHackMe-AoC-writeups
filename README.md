@@ -26,6 +26,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 12 | Race Conditions | Race conditions, TOCTOU, concurrent requests with Python threads, atomic fixes | [Day 12](Day-12%20Race%20Conditions.md) |
 | 13 | Wareville Watch | SOC, SIEM, host vs network logs, event/log/alert/incident, alert triage, escalation hand-off | [Day 13](Day-13%20Wareville%20Watch.md) |
 | 14 | Malware Awareness | Malware types, info stealers, browser-saved passwords, password managers, MFA, safe downloads | [Day 14](Day-14%20Malware%20Awareness.md) |
+| 15 | Catching the GET Bandits | PCAPs, Wireshark display filters, Follow HTTP Stream, Basic Auth credentials, C2 check-ins | [Day 15](Day-15%20Catching%20the%20GET%20Bandits.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -199,3 +200,17 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | MFA | Second factor stops stolen passwords; stolen session cookies can still bypass it | Day 14 |
 | Main delivery | Cracked "free" software, fake download sites, malicious ads, email attachments | Day 14 |
 | SOC response | Isolate host, reset every saved password, revoke all sessions, watch for new-IP logins | Day 14 |
+
+## Wireshark packet analysis
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| Packet / PCAP | One chunk of data with source + destination IP / saved recording of every packet | Day 15 |
+| Packet list / details / bytes | Rows to scan / layers of one packet / raw hex | Day 15 |
+| `http` | Display filter: only web requests and responses | Day 15 |
+| `http.request.uri == "/login"` | Only requests to one page | Day 15 |
+| `http.user_agent contains "..."` | Every request from one tool or attacker | Day 15 |
+| Follow → HTTP Stream | Whole request + response as readable text (red client, blue server) | Day 15 |
+| `Authorization: Basic ...` | Base64 `user:pass`. Wireshark shows it decoded under Credentials | Day 15 |
+| `401` then `200` from one source | Failed login, then a successful one | Day 15 |
+| SOC signal | Odd User-Agent (`GET-Bandits/1.0`); internal host calling one external IP on a loop (`/checkin?id=N`) = beaconing to C2 | Day 15 |
