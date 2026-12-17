@@ -27,6 +27,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 13 | Wareville Watch | SOC, SIEM, host vs network logs, event/log/alert/incident, alert triage, escalation hand-off | [Day 13](Day-13%20Wareville%20Watch.md) |
 | 14 | Malware Awareness | Malware types, info stealers, browser-saved passwords, password managers, MFA, safe downloads | [Day 14](Day-14%20Malware%20Awareness.md) |
 | 15 | Catching the GET Bandits | PCAPs, Wireshark display filters, Follow HTTP Stream, Basic Auth credentials, C2 check-ins | [Day 15](Day-15%20Catching%20the%20GET%20Bandits.md) |
+| 16 | Breaking Into the Forgotten Server | SSH, password vs key auth, Hydra brute force, auth.log / auth.log.1, spotting the moment of compromise | [Day 16](Day-16%20Breaking%20Into%20the%20Forgotten%20Server.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -214,3 +215,17 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | `Authorization: Basic ...` | Base64 `user:pass`. Wireshark shows it decoded under Credentials | Day 15 |
 | `401` then `200` from one source | Failed login, then a successful one | Day 15 |
 | SOC signal | Odd User-Agent (`GET-Bandits/1.0`); internal host calling one external IP on a loop (`/checkin?id=N`) = beaconing to C2 | Day 15 |
+
+## SSH brute force in Linux logs
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| `/var/log/auth.log` | SSH login records on Ubuntu. Older entries rotate to `auth.log.1`, then `.2.gz` (`zgrep`) | Day 16 |
+| `Failed password` / `invalid user` / `Accepted password` | Wrong password / account doesn't exist / successful login | Day 16 |
+| `grep "Failed password" /var/log/auth.log.1` | Pull out only the failed attempts | Day 16 |
+| `id <user>` | Confirms whether an account exists (and its UID) | Day 16 |
+| `hydra -l user -P list.txt ssh://IP` | Automated password guessing, 16 parallel tasks by default | Day 16 |
+| Brute-force signature | One IP, many attempts per second, many sshd PIDs and source ports at once | Day 16 |
+| Moment of compromise | First `Accepted password` after the failures, from the same IP | Day 16 |
+| Check the prompt | `root@ip-10-...` = AttackBox, `analyst@cort-srv` = target. Read logs on the target | Day 16 |
+| Hardening | Keys only (`PasswordAuthentication no`), `PermitRootLogin no`, fail2ban, MFA, disable unused accounts | Day 16 |
