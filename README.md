@@ -28,6 +28,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 14 | Malware Awareness | Malware types, info stealers, browser-saved passwords, password managers, MFA, safe downloads | [Day 14](Day-14%20Malware%20Awareness.md) |
 | 15 | Catching the GET Bandits | PCAPs, Wireshark display filters, Follow HTTP Stream, Basic Auth credentials, C2 check-ins | [Day 15](Day-15%20Catching%20the%20GET%20Bandits.md) |
 | 16 | Breaking Into the Forgotten Server | SSH, password vs key auth, Hydra brute force, auth.log / auth.log.1, spotting the moment of compromise | [Day 16](Day-16%20Breaking%20Into%20the%20Forgotten%20Server.md) |
+| 17 | Digital Forensics | Magic bytes, file repair with hexedit, EXIF metadata (exiftool), strings, binwalk, hidden encrypted ZIP | [Day 17](Day-17%20Digital%20Forensics.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -229,3 +230,19 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Moment of compromise | First `Accepted password` after the failures, from the same IP | Day 16 |
 | Check the prompt | `root@ip-10-...` = AttackBox, `analyst@cort-srv` = target. Read logs on the target | Day 16 |
 | Hardening | Keys only (`PasswordAuthentication no`), `PermitRootLogin no`, fail2ban, MFA, disable unused accounts | Day 16 |
+
+## File forensics
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| Magic bytes | First bytes of a file that say its real type. Name and extension are just labels | Day 17 |
+| `FF D8 FF` / `89 50 4E 47` / `25 50 44 46` / `50 4B 03 04` | JPEG / PNG / PDF / ZIP | Day 17 |
+| `file x` says `data` | Type unknown, signature likely damaged | Day 17 |
+| `xxd x \| head -2` | Raw hex on the left, readable marker (`JFIF`, `%PDF`, `PK`) on the right | Day 17 |
+| `hexedit x` | Overwrite bytes in place. Ctrl + X, then Y to save | Day 17 |
+| `exiftool -DateTimeOriginal -GPSPosition x` | When and where a photo was taken | Day 17 |
+| `exiftool -c "%.6f" -GPSPosition x` | Decimal coordinates for maps. Add minus for W / S | Day 17 |
+| `strings x` | Readable text hidden among raw bytes (notes, passwords, file names) | Day 17 |
+| `binwalk x` | Files buried inside another file, with offsets. TIFF after JPEG = normal EXIF | Day 17 |
+| `unzip -P pass x` | Extract an appended, encrypted ZIP straight from the image | Day 17 |
+
