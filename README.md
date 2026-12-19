@@ -29,6 +29,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 15 | Catching the GET Bandits | PCAPs, Wireshark display filters, Follow HTTP Stream, Basic Auth credentials, C2 check-ins | [Day 15](Day-15%20Catching%20the%20GET%20Bandits.md) |
 | 16 | Breaking Into the Forgotten Server | SSH, password vs key auth, Hydra brute force, auth.log / auth.log.1, spotting the moment of compromise | [Day 16](Day-16%20Breaking%20Into%20the%20Forgotten%20Server.md) |
 | 17 | Digital Forensics | Magic bytes, file repair with hexedit, EXIF metadata (exiftool), strings, binwalk, hidden encrypted ZIP | [Day 17](Day-17%20Digital%20Forensics.md) |
+| 18 | Living Off the Land | LOLBins, ClickFix fake CAPTCHA, Sysmon Event ID 1/3/11, encoded PowerShell, certutil download, schtasks persistence | [Day 18](Day-18%20Living%20Off%20the%20Land.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -246,3 +247,17 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | `binwalk x` | Files buried inside another file, with offsets. TIFF after JPEG = normal EXIF | Day 17 |
 | `unzip -P pass x` | Extract an appended, encrypted ZIP straight from the image | Day 17 |
 
+## Living off the land (LOLBins + Sysmon)
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| LOTL / LOLBins | Attacking with signed, built-in OS tools instead of custom malware | Day 18 |
+| LOLBAS / GTFOBins | Catalogue of abusable Windows / Linux binaries | Day 18 |
+| ClickFix | Fake CAPTCHA copies a command to the clipboard, victim pastes it into Win + R | Day 18 |
+| Sysmon Event ID 1 / 3 / 11 | Process create / network connection / file created | Day 18 |
+| `powershell -nop -w hidden -ec <Base64>` | No profile, no window, hidden command. Decode: From Base64 → UTF-16LE | Day 18 |
+| `IEX (New-Object Net.WebClient).DownloadString(url)` | Fileless download and run in memory | Day 18 |
+| `certutil -urlcache -split -f URL path` | Certificate tool abused to download a file | Day 18 |
+| `bitsadmin` / `curl` / `mshta` | Other built-in tools that can download | Day 18 |
+| `schtasks /create /sc onlogon /tn X /tr exe /ru SYSTEM /f` | Persistence: run the payload as SYSTEM at every logon | Day 18 |
+| Follow `ParentProcessId` | Links each stage back to the first malicious process | Day 18 |
