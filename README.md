@@ -31,6 +31,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 17 | Digital Forensics | Magic bytes, file repair with hexedit, EXIF metadata (exiftool), strings, binwalk, hidden encrypted ZIP | [Day 17](Day-17%20Digital%20Forensics.md) |
 | 18 | Living Off the Land | LOLBins, ClickFix fake CAPTCHA, Sysmon Event ID 1/3/11, encoded PowerShell, certutil download, schtasks persistence | [Day 18](Day-18%20Living%20Off%20the%20Land.md) |
 | 19 | Operation Board | Authorised testing: goal, scope, stop condition, attacker loop, reconnaissance, safe proof of impact, five-part findings | [Day 19](Day-19%20Operation%20Board.md) |
+| 20 | Port Scanning | Nmap default and full TCP scans, open/closed/filtered, -sV, banner grabbing with netcat, UDP scanning, port knocking | [Day 20](Day-20%20Port%20Scanning.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -275,3 +276,18 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Safe proof | Reversible (you can undo it) and proportionate (no bigger or longer than needed) | Day 19 |
 | Finding / evidence / impact / recommendation / limitation | Five parts of a report finding. The limitation says what was not tested | Day 19 |
 | Out of scope | A way in is not permission. Block it and note it | Day 19 |
+
+## Port scanning (Nmap + netcat)
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| `nmap IP` | Default scan: top 1000 TCP ports only | Day 20 |
+| `nmap -p- IP` | All 65,535 TCP ports. Catches services on unusual ports | Day 20 |
+| `open` / `closed` / `filtered` | Service answered / host answered, nothing listening / firewall dropped it | Day 20 |
+| `SERVICE` column | Nmap's guess from the port number, not what is really running | Day 20 |
+| `nmap -sV -p PORT IP` | Version detection with probes (`GridManager/1.6.1`). Next step: check CVEs | Day 20 |
+| `nc IP PORT` | Banner grabbing: connect and read what the service sends first | Day 20 |
+| `nmap -sU -p PORT IP` | UDP scan. No handshake, so silence = `open\|filtered` | Day 20 |
+| Port knocking | Hit closed ports in a set order to open a hidden port for your IP | Day 20 |
+| `-Pn -n` + `&&` | No ping, no DNS, strict order: knocks arrive fast and in sequence | Day 20 |
+| SOC signal | Thousands of resets from one IP in seconds = port scan; quick hits on odd closed ports, then a new open port = knock | Day 20 |
