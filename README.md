@@ -32,6 +32,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 18 | Living Off the Land | LOLBins, ClickFix fake CAPTCHA, Sysmon Event ID 1/3/11, encoded PowerShell, certutil download, schtasks persistence | [Day 18](Day-18%20Living%20Off%20the%20Land.md) |
 | 19 | Operation Board | Authorised testing: goal, scope, stop condition, attacker loop, reconnaissance, safe proof of impact, five-part findings | [Day 19](Day-19%20Operation%20Board.md) |
 | 20 | Port Scanning | Nmap default and full TCP scans, open/closed/filtered, -sV, banner grabbing with netcat, UDP scanning, port knocking | [Day 20](Day-20%20Port%20Scanning.md) |
+| 21 | Privilege Escalation | Foothold vs ownership, vertical/horizontal, SUID bit, sudo CVE-2025-32463 (--chroot), nsswitch.conf + rogue libnss_ shared object, patching | [Day 21](Day-21%20Privilege%20Escalation.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -291,3 +292,21 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | Port knocking | Hit closed ports in a set order to open a hidden port for your IP | Day 20 |
 | `-Pn -n` + `&&` | No ping, no DNS, strict order: knocks arrive fast and in sequence | Day 20 |
 | SOC signal | Thousands of resets from one IP in seconds = port scan; quick hits on odd closed ports, then a new open port = knock | Day 20 |
+
+
+## Privilege escalation (Linux, sudo)
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| Privilege escalation | Abuse a flaw/misconfig to go from a low-permission account to a higher one | Day 21 |
+| Foothold vs ownership | A shell as one ordinary user vs read/change/destroy anything on the box | Day 21 |
+| Vertical vs horizontal | Straight up to admin (user -> root) vs sideways to another same-level account | Day 21 |
+| SUID bit (`-rwsr-xr-x`) | Program runs as the file's **owner**, not the launcher; lowercase `s` = SUID + executable | Day 21 |
+| `ls -l /usr/bin/passwd` | Spot SUID-root binaries. `sudo` is itself SUID-root | Day 21 |
+| `id` / `sudo --version` / `sudo -l` | First privesc checks: who am I, which sudo, what may I run | Day 21 |
+| CVE-2025-32463 | `sudo --chroot` resolves paths in a fake root **before** the policy check -> root even for non-sudoers | Day 21 |
+| `--chroot` / `-R` | The abused option: attacker-controlled filesystem root | Day 21 |
+| `nsswitch.conf` + `libnss_*.so.2` | Malicious NSS config points passwd lookups at a rogue shared object loaded as root | Day 21 |
+| `__attribute__((constructor))` | C function that runs automatically on library load, before anything else | Day 21 |
+| Affected range / fix | `sudo` 1.9.14-1.9.17 vulnerable; fixed in **1.9.17p1** | Day 21 |
+| SOC signal | Non-sudo user runs `gcc` then `sudo -R`/`--chroot`; UID jumps to 0 with a bash child; new `libnss_*.so` under `/tmp` | Day 21 |
