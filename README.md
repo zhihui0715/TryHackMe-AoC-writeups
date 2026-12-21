@@ -30,6 +30,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 16 | Breaking Into the Forgotten Server | SSH, password vs key auth, Hydra brute force, auth.log / auth.log.1, spotting the moment of compromise | [Day 16](Day-16%20Breaking%20Into%20the%20Forgotten%20Server.md) |
 | 17 | Digital Forensics | Magic bytes, file repair with hexedit, EXIF metadata (exiftool), strings, binwalk, hidden encrypted ZIP | [Day 17](Day-17%20Digital%20Forensics.md) |
 | 18 | Living Off the Land | LOLBins, ClickFix fake CAPTCHA, Sysmon Event ID 1/3/11, encoded PowerShell, certutil download, schtasks persistence | [Day 18](Day-18%20Living%20Off%20the%20Land.md) |
+| 19 | Operation Board | Authorised testing: goal, scope, stop condition, attacker loop, reconnaissance, safe proof of impact, five-part findings | [Day 19](Day-19%20Operation%20Board.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -261,3 +262,16 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | `bitsadmin` / `curl` / `mshta` | Other built-in tools that can download | Day 18 |
 | `schtasks /create /sc onlogon /tn X /tr exe /ru SYSTEM /f` | Persistence: run the payload as SYSTEM at every logon | Day 18 |
 | Follow `ParentProcessId` | Links each stage back to the first malicious process | Day 18 |
+
+## Authorised testing (pen test method)
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| Written permission + scope | The only thing separating a security test from a crime | Day 19 |
+| Goal / scope / stop condition | What to test / what is allowed and forbidden / when to stop even if you could go on | Day 19 |
+| Attacker loop | Confirm permission → define the goal → gather information → build and test a path → prove impact safely → restore, stop and report | Day 19 |
+| Reconnaissance | Gather information before active testing, so actions rest on evidence, not guesses | Day 19 |
+| Attack surface | Every reachable way into the target (sign-in pages, exposed services, routes) | Day 19 |
+| Safe proof | Reversible (you can undo it) and proportionate (no bigger or longer than needed) | Day 19 |
+| Finding / evidence / impact / recommendation / limitation | Five parts of a report finding. The limitation says what was not tested | Day 19 |
+| Out of scope | A way in is not permission. Block it and note it | Day 19 |
