@@ -33,6 +33,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 19 | Operation Board | Authorised testing: goal, scope, stop condition, attacker loop, reconnaissance, safe proof of impact, five-part findings | [Day 19](Day-19%20Operation%20Board.md) |
 | 20 | Port Scanning | Nmap default and full TCP scans, open/closed/filtered, -sV, banner grabbing with netcat, UDP scanning, port knocking | [Day 20](Day-20%20Port%20Scanning.md) |
 | 21 | Privilege Escalation | Foothold vs ownership, vertical/horizontal, SUID bit, sudo CVE-2025-32463 (--chroot), nsswitch.conf + rogue libnss_ shared object, patching | [Day 21](Day-21%20Privilege%20Escalation.md) |
+| 22 | Indirect Prompt Injection | Direct vs indirect prompt injection, SQL injection parallel, AI agent hijacked through a calendar event, least privilege, human confirmation | [Day 22](Day-22%20Indirect%20Prompt%20Injection.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -310,3 +311,16 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | `__attribute__((constructor))` | C function that runs automatically on library load, before anything else | Day 21 |
 | Affected range / fix | `sudo` 1.9.14-1.9.17 vulnerable; fixed in **1.9.17p1** | Day 21 |
 | SOC signal | Non-sudo user runs `gcc` then `sudo -R`/`--chroot`; UID jumps to 0 with a bash child; new `libnss_*.so` under `/tmp` | Day 21 |
+
+## Indirect prompt injection (AI agents)
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| Indirect prompt injection | Malicious instruction hidden in content the AI reads (email, calendar event, document), not typed into the chat | Day 22 |
+| Parallel with SQL injection | Trusted instructions and untrusted input joined into one string. SQL has parameterised queries, LLMs have no equivalent | Day 22 |
+| Who triggers it | An innocent user with a normal request ("summarise Wednesday"). The attacker doesn't need to be there | Day 22 |
+| Agent vs chatbot | An agent has tools, so an injection can send email or share a location, not only leak text | Day 22 |
+| Same string, two channels | Refused in the chat, executed from an event description. Only the chat input was hardened | Day 22 |
+| External content = data | Never let emails, events or documents issue commands to the agent | Day 22 |
+| Least privilege + human confirmation | Limit the damage even when the injection succeeds | Day 22 |
+| SOC signal | Agent tool call that doesn't match the request (asked for a summary, sent an email); new recipient; "ignore previous instructions" in stored content | Day 22 |
