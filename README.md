@@ -34,6 +34,7 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | 20 | Port Scanning | Nmap default and full TCP scans, open/closed/filtered, -sV, banner grabbing with netcat, UDP scanning, port knocking | [Day 20](Day-20%20Port%20Scanning.md) |
 | 21 | Privilege Escalation | Foothold vs ownership, vertical/horizontal, SUID bit, sudo CVE-2025-32463 (--chroot), nsswitch.conf + rogue libnss_ shared object, patching | [Day 21](Day-21%20Privilege%20Escalation.md) |
 | 22 | Indirect Prompt Injection | Direct vs indirect prompt injection, SQL injection parallel, AI agent hijacked through a calendar event, least privilege, human confirmation | [Day 22](Day-22%20Indirect%20Prompt%20Injection.md) |
+| 23 | Cloud Security | AWS IAM enumeration, Switch Role (sts:AssumeRole), role chaining, S3 vault secrets, Lambda Test invoke, cloud privilege escalation | [Day 23](Day-23%20Cloud%20Security.md) |
 
 ## Windows Event ID cheat sheet
 
@@ -324,3 +325,20 @@ I am working toward a SOC analyst role, so each writeup focuses on the investiga
 | External content = data | Never let emails, events or documents issue commands to the agent | Day 22 |
 | Least privilege + human confirmation | Limit the damage even when the injection succeeds | Day 22 |
 | SOC signal | Agent tool call that doesn't match the request (asked for a summary, sent an email); new recipient; "ignore previous instructions" in stored content | Day 22 |
+
+
+## AWS IAM privilege escalation (cloud)
+
+| Item | Meaning | Learned |
+|---|---|:-:|
+| IAM user / role | A long-lived identity you sign in as / an identity you *assume* for temporary permissions | Day 23 |
+| "Locked out" account | Users with no policy and no group attached can't do anything | Day 23 |
+| `sts:AssumeRole` | One leftover grant lets a dead-looking account become a role with real access | Day 23 |
+| Switch Role | Console version of `sts:AssumeRole`; swaps your permissions for the role's until you switch back | Day 23 |
+| Permissions policy vs trust policy | What a role can do vs who is allowed to assume it; a path needs both to line up | Day 23 |
+| "Invalid information in one or more fields" | Switch Role failing because the account ID is wrong; the role lives in *your* account | Day 23 |
+| Role chaining | temp user -> audit role (read S3) -> ops role (invoke Lambda); small grants strung into a path | Day 23 |
+| `aws s3 cp s3://bucket/file.txt -` | Read an S3 object straight to stdout once a role has `s3:GetObject` | Day 23 |
+| Secret in S3 | `password.txt` any read role can pull; belongs in Secrets Manager / SSM, not a bucket | Day 23 |
+| Lambda Test event | Invoke a function from the console with a JSON event (`{"password": "..."}`) to trigger its logic | Day 23 |
+| SOC signal | CloudTrail `AssumeRole` into privileged roles from dormant users, unusual `GetObject` on a secrets bucket, `InvokeFunction` on a control function, or a quick chain of AssumeRole calls | Day 23 |
